@@ -99,6 +99,8 @@ def _reserve(folder: Path, name: str, is_folder: bool) -> Path:
     stem, suffix = (name, "") if is_folder else os.path.splitext(name)
     for number in range(1, 10_000):
         target = folder / (name if number == 1 else f"{stem} ({number}){suffix}")
+        if os.path.lexists(target):
+            continue
         try:
             target.mkdir() if is_folder else target.touch(exist_ok=False)
             return target
