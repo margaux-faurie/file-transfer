@@ -124,11 +124,8 @@ def test_a_name_conflict_is_the_users_choice(
     assert len(list(inbox.iterdir())) == count
 
 
-def test_a_worker_that_dies_is_cleaned_up_after(qtbot, app, tmp_path, inbox):
-    large = tmp_path / "large.bin"
-    with open(large, "wb") as file:
-        file.truncate(4_000_000_000)
-    connect(qtbot, app, large)
+def test_a_worker_that_dies_is_cleaned_up_after(qtbot, app, large_file, inbox):
+    connect(qtbot, app, large_file)
     app.receive_tab.accept_button.click()
     qtbot.waitUntil(lambda: app.receive_tab.progress.value() > 0, timeout=WAIT)
     assert list(inbox.iterdir())

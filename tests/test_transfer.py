@@ -170,14 +170,6 @@ def test_the_sender_cancels_while_the_receiver_decides(connect, document):
     assert problem(sender) == "cancelled"
 
 
-@pytest.fixture
-def large_file(tmp_path):
-    path = tmp_path / "large.bin"
-    with open(path, "wb") as file:
-        file.truncate(4_000_000_000)  # takes no real space on most disks
-    return path
-
-
 @pytest.mark.parametrize("who", ["sender", "receiver"])
 @pytest.mark.parametrize("how", ["lost", "cancelled"])
 def test_a_transfer_that_stops_midway_leaves_nothing_behind(connect, large_file, inbox, who, how):

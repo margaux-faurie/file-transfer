@@ -143,3 +143,13 @@ def inbox(tmp_path) -> Path:
     path = tmp_path / "inbox"
     path.mkdir()
     return path
+
+
+@pytest.fixture
+def large_file(tmp_path):
+    """Large enough to be interrupted midway. Removed at once, to not fill the test machine."""
+    path = tmp_path / "large.bin"
+    with open(path, "wb") as file:
+        file.truncate(2_000_000_000)
+    yield path
+    path.unlink()
