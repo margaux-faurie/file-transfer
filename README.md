@@ -95,3 +95,7 @@ servers on your computer, so they need no internet.
 | `link.py` | The only file that uses magic-wormhole |
 | `files.py` | Safe names, saving without overwriting, unpacking folders |
 | `problems.py` | Every error message |
+
+## License
+
+[MIT](LICENSE)

@@ -7,6 +7,8 @@ name = "file-transfer"
 version = "0.1.0"
 description = "A small desktop window for sending and receiving files with magic-wormhole"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
     "magic-wormhole>=0.25.0",
